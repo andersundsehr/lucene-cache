@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        php: [ '82', '83', '84', '85' ]
+        php: [ '83', '84', '85', '86' ]
         typo3: [ '14' ]
     container:
       image: ghcr.io/typo3/core-testing-php${{ matrix.php }}:latest
@@ -31,7 +31,6 @@ jobs:
           restore-keys: |
             ${{ matrix.typo3 }}-${{ matrix.php }}-composer-
       - run: git config --global --add safe.directory $GITHUB_WORKSPACE
-      - run: composer require "enshrined/svg-sanitize:~1.0.0" --dev --no-update --sort-packages --no-interaction
       - run: composer switchto${{ matrix.typo3 }}
       - name: Run all static checks
         run: ./vendor/bin/grumphp run --no-ansi --no-interaction
