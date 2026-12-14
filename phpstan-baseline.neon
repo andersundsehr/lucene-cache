@@ -9,3 +9,21 @@ parameters:
 			message: "#^Method TYPO3\\\\CMS\\\\Core\\\\Domain\\\\Page\\:\\:toArray\\(\\) invoked with 1 parameter, 0 required\\.$#"
 			count: 1
 			path: Classes/Transformer/PageTransformer.php
+
+		-
+			message: '#^Call to function is_string\(\) with string will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: Classes/Cache/Backend/LuceneCacheBackend.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\{float, float, float\} will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: Classes/EventListener/SystemLoadOptimizationListener.php
+
+		-
+			message: '#^Comparison operation "\<" between 3 and 3 is always false\.$#'
+			identifier: smaller.alwaysFalse
+			count: 1
+			path: Classes/EventListener/SystemLoadOptimizationListener.php

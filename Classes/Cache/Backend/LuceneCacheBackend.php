@@ -72,13 +72,11 @@ class LuceneCacheBackend extends SimpleFileBackend implements TaggableBackendInt
     public function set($entryIdentifier, $data, array $tags = [], $lifetime = null): void
     {
         if (!is_string($data)) {
-            throw new Exception('lucene-cache only accepts string');
+            throw new Exception('lucene-cache only accepts string', 1797242749);
         }
 
         // Lifetime of this cache entry in seconds. If NULL is specified, the default lifetime is used. "0" means unlimited lifetime.
-        if ($lifetime === null) {
-            $lifetime = $this->defaultLifetime;
-        }
+        $lifetime ??= $this->defaultLifetime;
 
         if ($lifetime === 0) {
             $lifetime = 9999999999;
@@ -139,7 +137,7 @@ class LuceneCacheBackend extends SimpleFileBackend implements TaggableBackendInt
                 /** @noinspection PhpComposerExtensionStubsInspection */
                 $data = gzcompress($data, $this->compressionLevel);
                 if (false === $data) {
-                    throw new RuntimeException('Could not compress data');
+                    throw new RuntimeException('Could not compress data', 1797242750);
                 }
             }
 
@@ -315,7 +313,7 @@ class LuceneCacheBackend extends SimpleFileBackend implements TaggableBackendInt
     public function flushByTags(array $tags): void
     {
         $this->commit();
-        $escapedTags = array_map(static fn($tag): string => '"' . addslashes($tag) . '"', $tags);
+        $escapedTags = array_map(static fn(string $tag): string => '"' . addslashes($tag) . '"', $tags);
         $queryStr = 'tags:(' . implode(' OR ', $escapedTags) . ')';
 
         $query = Zend_Search_Lucene_Search_QueryParser::parse($queryStr);
@@ -382,7 +380,7 @@ class LuceneCacheBackend extends SimpleFileBackend implements TaggableBackendInt
     public function setCompression(bool $compression): void
     {
         if ($compression && !function_exists('gzcompress')) {
-            throw new RuntimeException('Compression is not supported');
+            throw new RuntimeException('Compression is not supported', 1797242751);
         }
 
         $this->compression = $compression;
