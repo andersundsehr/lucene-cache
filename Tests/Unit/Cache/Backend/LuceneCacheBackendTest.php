@@ -246,8 +246,6 @@ class LuceneCacheBackendTest extends UnitTestCase
     {
         $reflection = new ReflectionClass($this->subject);
         $execTimeProperty = $reflection->getProperty('execTime');
-        /** @noinspection PhpExpressionResultUnusedInspection */
-        $execTimeProperty->setAccessible(true);
 
         $previousValue = $execTimeProperty->getValue($this->subject);
         $execTimeProperty->setValue($this->subject, $previousValue + $int);

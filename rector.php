@@ -5,20 +5,17 @@ declare(strict_types=1);
 use PHPStan\Type\Php\PregMatchParameterOutTypeExtension;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector;
 use Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector;
+use Rector\CodeQuality\Rector\Class_\ConvertStaticToSelfRector;
+use Ssch\TYPO3Rector\TYPO311\v0\DateTimeAspectInsteadOfGlobalsExecTimeRector;
 use Rector\Privatization\Rector\Property\PrivatizeFinalClassPropertyRector;
 use Rector\Privatization\Rector\ClassMethod\PrivatizeFinalClassMethodRector;
-use Rector\Privatization\Rector\Class_\FinalizeClassesWithoutChildrenRector;
-use Ssch\TYPO3Rector\Rector\v11\v0\DateTimeAspectInsteadOfGlobalsExecTimeRector;
 use PLUS\GrumPHPConfig\RectorSettings;
 use Rector\Config\RectorConfig;
-use Rector\Caching\ValueObject\Storage\FileCacheStorage;
-use Rector\Php81\Rector\ClassConst\FinalizePublicClassConstantRector;
 
 return static function (RectorConfig $rectorConfig): void {
     $rectorConfig->parallel();
     $rectorConfig->importNames();
     $rectorConfig->importShortClasses();
-    $rectorConfig->cacheClass(FileCacheStorage::class);
     $rectorConfig->cacheDirectory('./var/cache/rector');
 
     $rectorConfig->paths(
@@ -39,11 +36,10 @@ return static function (RectorConfig $rectorConfig): void {
         [
             ...RectorSettings::skip(),
             ...RectorSettings::skipTypo3(),
-            FinalizePublicClassConstantRector::class,
             PrivatizeFinalClassPropertyRector::class,
             PrivatizeFinalClassMethodRector::class,
-            FinalizeClassesWithoutChildrenRector::class,
             DateTimeAspectInsteadOfGlobalsExecTimeRector::class,
+            ConvertStaticToSelfRector::class,
             RemoveExtraParametersRector::class,
             RemoveUnusedPrivateMethodRector::class,
 

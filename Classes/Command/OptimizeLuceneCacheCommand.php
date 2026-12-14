@@ -37,7 +37,6 @@ class OptimizeLuceneCacheCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $cacheManager = GeneralUtility::makeInstance(CacheManager::class);
-        assert($cacheManager instanceof CacheManager);
         $optimizedCaches = 0;
         $totalCaches = 0;
 
